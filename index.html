@@ -1,105 +1,67 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <title>culkieverse</title>
+<meta charset="UTF-8">
+<title>Culkieverse</title>
 
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f3eefb;
-      padding: 20px;
-      color: #333;
-    }
+<style>
+body {
+  font-family: sans-serif;
+  background: #f5f0ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
 
-    .container {
-      max-width: 420px;
-      margin: auto;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: 0 12px 30px rgba(120, 90, 180, 0.15);
-    }
+.box {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  width: 300px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
 
-    h1 {
-      text-align: center;
-      font-weight: 600;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      color: #6b4ca5;
-    }
+h2 {
+  text-align: center;
+  color: #8b5cf6;
+}
 
-    .subtitle {
-      text-align: center;
-      color: #888;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
+label {
+  display: block;
+  margin-top: 10px;
+}
 
-    label {
-      display: block;
-      margin-top: 14px;
-      font-size: 14px;
-    }
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
 
-    input, select {
-      width: 100%;
-      padding: 11px;
-      margin-top: 6px;
-      border-radius: 12px;
-      border: 1px solid #ddd;
-      font-size: 14px;
-    }
-
-    .price-box {
-      margin-top: 18px;
-      background: #f5f1fb;
-      padding: 16px;
-      border-radius: 16px;
-      font-size: 14px;
-    }
-
-    .total {
-      font-weight: 600;
-      margin-top: 8px;
-      color: #6b4ca5;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 24px;
-      padding: 15px;
-      border: none;
-      border-radius: 18px;
-      background: #8e6ccf;
-      color: white;
-      font-size: 16px;
-    }
-
-    button:active {
-      opacity: 0.85;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: #aaa;
-      margin-top: 18px;
-    }
-  </style>
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #a78bfa;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+}
+</style>
 </head>
 
 <body>
-
-<div class="container">
-  <h1>culkieverse</h1>
-  <div class="subtitle">soft cookie • handmade • 15฿ / piece</div>
+<div class="box">
+  <h2>Culkieverse 🍪</h2>
 
   <label>ชื่อผู้สั่ง</label>
-  <input type="text" id="name" placeholder="ชื่อของคุณ">
+  <input id="name" placeholder="ชื่อของคุณ">
 
-  <label>จำนวน (1–5 ชิ้น)</label>
-  <select id="qty" onchange="updateTotal()">
+  <label>จำนวน (ชิ้น)</label>
+  <select id="qty">
     <option value="1">1 ชิ้น</option>
     <option value="2">2 ชิ้น</option>
     <option value="3">3 ชิ้น</option>
@@ -107,52 +69,25 @@
     <option value="5">5 ชิ้น</option>
   </select>
 
-  <div class="price-box">
-    ราคา: 15 บาท / ชิ้น
-    <div class="total">
-      ยอดรวม: <span id="total">15</span> บาท
-    </div>
-  </div>
-
-  <button onclick="order()">สั่งซื้อผ่าน LINE</button>
-
-  <div class="footer">
-    baked with love 🤍
-  </div>
+  <button onclick="order()">สั่งซื้อ</button>
 </div>
 
 <script>
-  const pricePerPiece = 15;
+function order() {
+  let name = document.getElementById("name").value;
+  let qty = document.getElementById("qty").value;
+  let price = qty * 15;
 
-  function updateTotal() {
-    const qty = document.getElementById("qty").value;
-    document.getElementById("total").innerText = qty * pricePerPiece;
-  }
+  let msg = 
+`สั่งซื้อ Soft Cookie 🍪
+ร้าน: Culkieverse
+ชื่อ: ${name}
+จำนวน: ${qty} ชิ้น
+ราคารวม: ${price} บาท`;
 
-  function order() {
-    const name = document.getElementById("name").value || "-";
-    const qty = document.getElementById("qty").value;
-    const total = qty * pricePerPiece;
-    const today = new Date().toLocaleDateString("th-TH");
-
-    const message =
-      "สั่งซื้อ Soft Cookie 🍪\n" +
-      "ร้าน: culkieverse\n" +
-      "ชื่อ: " + name + "\n" +
-      "จำนวน: " + qty + " ชิ้น\n" +
-      "ยอดรวม: " + total + " บาท\n" +
-      "วันที่สั่ง: " + today + "\n\n" +
-      "ขอบคุณที่อุดหนุน culkieverse 🤍";
-
-    const encodedMessage = encodeURIComponent(message);
-
-    // ✅ เปิดออกนอก LINE แล้วค่อยเข้าแชท
-    window.open(
-      "https://line.me/R/msg/text/?" + encodedMessage,
-      "_blank"
-    );
-  }
+  let lineURL = "https://line.me/ti/p/dihefOXU7X?text=" + encodeURIComponent(msg);
+  window.location.href = lineURL;
+}
 </script>
-
 </body>
 </html>
