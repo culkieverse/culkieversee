@@ -155,7 +155,13 @@ function orderLine() {
 
 function orderMessenger() {
   const msg = buildMessage();
-  alert("คัดลอกข้อความนี้ไปวางใน Messenger 👇\n\n" + msg);
+
+  navigator.clipboard.writeText(msg).then(function() {
+    alert("คัดลอกข้อความแล้ว ✅\nไปวางใน Messenger ได้เลย");
+  }).catch(function() {
+    alert(msg);
+  });
+
   window.open("https://www.facebook.com/share/1ToyviYECV/", "_blank");
 }
 </script>
